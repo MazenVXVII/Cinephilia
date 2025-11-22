@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cinephilia</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #111;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Welcome Screen with WORKING BACKGROUND IMAGE */
+    /* Logo Styles */
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.logo-image {
+  width: 120px; /* Adjust size as needed */
+  height: 120px; /* Adjust size as needed */
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 15px rgba(229, 9, 20, 0.7));
+  animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1) rotate(-5deg);
+  }
+  to {
+    transform: scale(1.05) rotate(5deg);
+  }
+}
+
+.arabic-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.arabic-logo h1 {
+  font-size: 2rem;
+  color: #e50914;
+  margin: 0;
+  font-weight: bold;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.english-logo {
+  font-size: 1.8rem;
+  color: white;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background-color: #e50914;
+  padding: 0.2rem 0.8rem;
+  border-radius: 4px;
+}
+/* Modern Cinema Logo Styles */
+.cinema-logo-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+  padding: 2rem;
+  text-align: center;
+}
+
+.modern-logo {
+  animation: fadeInUp 1s ease-out;
+}
+
+.logo-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  color: #e50914;
+  text-shadow: 0 0 15px rgba(229, 9, 20, 0.7);
+  transform: rotate(-10deg);
+  display: inline-block;
+}
+
+.modern-logo h1 {
+  font-size: 3.5rem;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.tagline {
+  font-size: 1.5rem;
+  color: #ddd;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.logo-subtitle {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2rem;
+  color: #e50914;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tagline {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin: 0.2rem 0 0 0;
+  font-style: italic;
+}
+
+/* Adjust header layout */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 3rem;
+}
+
+nav {
+  margin-top: 1rem;
+}
+    #welcome {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+        url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') 
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 100;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #welcome h1 {
+      font-size: 4rem;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+      margin-bottom: 1.5rem;
+      animation: fadeIn 1.5s ease;
+    }
+
+    #welcome p {
+      font-size: 1.5rem;
+      color: #eee;
+      max-width: 700px;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+      margin-bottom: 3rem;
+      animation: fadeIn 2s ease;
+    }
+
+    #welcome button {
+      padding: 1rem 2.5rem;
+      background-color: #e50914;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeIn 2.5s ease;
+    }
+
+    #welcome button:hover {
+      background-color: #b00610;
+      transform: scale(1.05);
+    }
+
+    /* Main Content */
+    #main {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    header {
+      background: linear-gradient(to bottom, #000, transparent);
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      z-index: 50;
+      transition: background 0.3s ease;
+    }
+
+    header.scrolled {
+      background: #000;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      color: #e50914;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #e50914;
+    }
+    /* Updated Cinema Logo Section Styles */
+.cinema-logo-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.modern-logo {
+  animation: fadeInUp 1s ease-out;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 3rem;
+  border-radius: 15px;
+  max-width: 80%;
+}
+
+.modern-logo h1 {
+  font-size: 4rem;
+  color: #e50914;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 3px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tagline {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 0;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+    .search-bar {
+      margin-left: 2rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: white;
+      outline: none;
+      transition: all 0.3s ease;
+      width: 200px;
+    }
+
+    .search-bar:focus {
+      background-color: rgba(255, 255, 255, 0.3);
+      width: 250px;
+    }
+    .hero-slide {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+}
+
+.hero-slide h3 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+    .hero {
+      background: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4)),
+        url('https://wallpaperaccess.com/full/2703652.jpg') center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 5rem;
+    }
+
+    .hero h2 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      max-width: 700px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      margin-top: 2rem;
+      padding: 1rem 2.5rem;
+      background-color: #e50914;
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: fit-content;
+    }
+
+    .btn:hover {
+      background-color: #b00610;
+      transform: scale(1.05);
+    }
+
+    .carousel {
+      padding: 5rem 3rem;
+      background-color: #111;
+      position: relative;
+    }
+
+    .carousel h3 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .carousel-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 1.5rem;
+      padding-bottom: 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: #e50914 #222;
+    }
+
+    .auto-slide {
+  overflow: hidden;
+  padding-top: 6rem; /* Add space for fixed header */
+}
+
+.auto-slide .carousel-container {
+  animation: slide 30s linear infinite;
+  width: max-content;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+    .carousel-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carousel-container::-webkit-scrollbar-track {
+      background: #222;
+      border-radius: 10px;
+    }
+
+    .carousel-container::-webkit-scrollbar-thumb {
+      background-color: #e50914;
+      border-radius: 10px;
+    }
+
+    .movie, .serie {
+      min-width: 250px;
+      height: 375px;
+      background-color: #222;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .movie:hover, .serie:hover {
+      transform: scale(1.05);
+      z-index: 10;
+    }
+
+    .movie img, .serie img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .movie:hover img, .serie:hover img {
+      transform: scale(1.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem;
+      background-color: #000;
+      color: #aaa;
+      font-size: 1rem;
+    }
+
+    /* Films Page Styles */
+    .films-page, .series-page {
+      padding: 8rem 3rem 3rem;
+    }
+
+    .genre-section {
+      margin-bottom: 4rem;
+    }
+
+    .genre-title {
+      font-size: 2rem;
+      color: #e50914;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e50914;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page transition */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Screen with WORKING BACKGROUND IMAGE -->
+  <div id="welcome">
+    <h1>Bienvenue sur Cinephilia</h1>
+    <p>"Plongez dans l'univers du cinéma, où chaque film est une aventure et chaque soir une première."</p>
+    <button onclick="enterSite()">Entrer</button>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main">
+    <header id="mainHeader">
+      <div class="logo">Cinephilia</div>
+      <nav>
+        <a href="#" onclick="showPage('home')">Accueil</a>
+        <a href="#" onclick="showPage('films')">Films</a>
+        <a href="#" onclick="showPage('series')">Séries</a>
+        <a href="#">Favoris</a>
+        <input type="text" class="search-bar" placeholder="Rechercher...">
+      </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+      <!-- Add this inside your #home-page div, right after the opening tag -->
+<!-- Replace your logo section with this -->
+<section class="cinema-logo-section" style="background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;">
+  <div class="modern-logo">
+    <h1>CINEPHILIA</h1>
+    <p class="tagline">Your Gateway to Cinematic Excellence</p>
+  </div>
+</section>
+     <!-- Replace the entire hero section with this auto-slide section -->
+<section class="carousel auto-slide hero-slide">
+  <h3>Tendances actuelles</h3>
+  <div class="carousel-container">
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg" alt="Film 1">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg" alt="Film 2">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/3iYQTLGoy7QnjcUYRJy4YrAgGvp.jpg" alt="Film 3">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg" alt="Film 4">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/z2UtGA1WggESspi6KOXeo66lvLx.jpg" alt="Film 5">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg" alt="Film 6">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg" alt="Film 7">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Film 8">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/5a4JdoFwll5DRtKMe7JLuGQ9yJm.jpg" alt="Film 9">
+    </div>
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg" alt="Film 10">
+    </div>
+  </div>
+</section>
+
+<!-- In the home-page div, move this section to be the first element after the opening tag -->
+
+
+     
+    </div>
+
+    <!-- Films Page -->
+    <div id="films-page" class="page">
+      <div class="films-page">
+        <div class="genre-section">
+          <h2 class="genre-title">Films Romantiques</h2>
+          <div class="carousel-container" id="romance-movies">
+            <!-- Romance movies will be loaded here -->
+          </div>
+        </div>
+
+        <div class="genre-section">
+          <h2 class="genre-title">Films d'Horreur</h2>
+          <div class="carousel-container" id="horror-movies">
+            <!-- Horror movies will be loaded here -->
+          </div>
+        </div>
+
+        <div class="genre-section">
+          <h2 class="genre-title">Films d'Action</h2>
+          <div class="carousel-container" id="action-movies">
+            <!-- Action movies will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Séries Page -->
+    <div id="series-page" class="page">
+      <div class="series-page">
+        <div class="genre-section">
+          <h2 class="genre-title">Séries Dramatiques</h2>
+          <div class="carousel-container" id="drama-series">
+            <!-- Drama series will be loaded here -->
+          </div>
+        </div>
+
+        <div class="genre-section">
+          <h2 class="genre-title">Séries de Science-Fiction</h2>
+          <div class="carousel-container" id="scifi-series">
+            <!-- Sci-Fi series will be loaded here -->
+          </div>
+        </div>
+
+        <div class="genre-section">
+          <h2 class="genre-title">Séries Comédies</h2>
+          <div class="carousel-container" id="comedy-series">
+            <!-- Comedy series will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Cinephilia. Tous droits réservés.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Movie data by genre
+    const moviesData = {
+      romance: [
+        { title: "Titanic", image: "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg" },
+        { title: "La La Land", image: "https://image.tmdb.org/t/p/w500/4EYPN5mVIhKLfxGruy7Dy41dTVn.jpg" },
+        { title: "Notebook", image: "https://image.tmdb.org/t/p/w500/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg" },
+        { title: "Pride & Prejudice", image: "https://image.tmdb.org/t/p/w500/lAb9l4kg7zVx5piF2Q4F5KxQQYu.jpg" },
+        { title: "Before Sunrise", image: "https://image.tmdb.org/t/p/w500/1BU4WOPICGuQj1YpK8j0QdxtDJA.jpg" }
+      ],
+      horror: [
+        { title: "The Conjuring", image: "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg" },
+        { title: "Hereditary", image: "https://image.tmdb.org/t/p/w500/p9fmuz2Oj3HtEJEqbIwkFGUhVXD.jpg" },
+        { title: "Get Out", image: "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg" },
+        { title: "A Quiet Place", image: "https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg" },
+        { title: "The Witch", image: "https://image.tmdb.org/t/p/w500/rtF47U1jaN6k8E9pWMj60oWQ7sy.jpg" }
+      ],
+      action: [
+        { title: "John Wick", image: "https://image.tmdb.org/t/p/w500/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg" },
+        { title: "Mad Max: Fury Road", image: "https://image.tmdb.org/t/p/w500/hd4XGhzFeLz7UY7y3X5aP8U7DMD.jpg" },
+        { title: "The Dark Knight", image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
+        { title: "Mission: Impossible", image: "https://image.tmdb.org/t/p/w500/7p6zLXeLeK1E3WUY4XKZ4kFE7Nf.jpg" },
+        { title: "Die Hard", image: "https://image.tmdb.org/t/p/w500/yFihWxQcmqcaBR31QM6Y8gT6aYV.jpg" }
+      ]
+    };
+
+    // Series data by genre
+    const seriesData = {
+      drama: [
+        { title: "Breaking Bad", image: "https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg" },
+        { title: "Game of Thrones", image: "https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg" },
+        { title: "The Crown", image: "https://image.tmdb.org/t/p/w500/jO7PKt8fG0ldb3O5OaYcsZxKLUZ.jpg" },
+        { title: "Stranger Things", image: "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" },
+        { title: "The Sopranos", image: "https://image.tmdb.org/t/p/w500/icmmSD4vOQv0Yxyp9EfsgXCSFOb.jpg" }
+      ],
+      scifi: [
+        { title: "The Mandalorian", image: "https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg" },
+        { title: "Black Mirror", image: "https://image.tmdb.org/t/p/w500/7PRddZ3DxuPxv2kX1PbB58wGxAW.jpg" },
+        { title: "Westworld", image: "https://image.tmdb.org/t/p/w500/6aj09UTMQNyfSfk0ZX8rYOEsX2H.jpg" },
+        { title: "The Expanse", image: "https://image.tmdb.org/t/p/w500/mzRJpkWPjXdXak0WCc8ZxVH4hug.jpg" },
+        { title: "Altered Carbon", image: "https://image.tmdb.org/t/p/w500/5TeYQ8Fc3nZvPwEg1qcmxQqQYQr.jpg" }
+      ],
+      comedy: [
+        { title: "Friends", image: "https://image.tmdb.org/t/p/w500/7buCWBTcyzuks1A3VfVZH4I0dTX.jpg" },
+        { title: "The Office", image: "https://image.tmdb.org/t/p/w500/qWnJzyZhyy74gjpSjIXWmuk0ifX.jpg" },
+        { title: "Brooklyn Nine-Nine", image: "https://image.tmdb.org/t/p/w500/hgRMSOt7a1b8qyQR68vUixJPang.jpg" },
+        { title: "Parks and Recreation", image: "https://image.tmdb.org/t/p/w500/dFs6yHxheEGoZSoe1bboYg8g3Zp.jpg" },
+        { title: "The Big Bang Theory", image: "https://image.tmdb.org/t/p/w500/ooBGRQBdbGzBxAVfExiO8r7kloA.jpg" }
+      ]
+    };
+
+    function enterSite() {
+  const welcome = document.getElementById('welcome');
+  const main = document.getElementById('main');
+  
+  // Hide welcome screen
+  welcome.style.opacity = '0';
+  welcome.style.visibility = 'hidden';
+  
+  // Show main content
+  main.style.display = 'block';
+  setTimeout(() => {
+    main.style.opacity = '1';
+  }, 100);
+  
+  // Initialize auto-sliding carousel at top
+  initAutoSlide();
+  
+  // Add scroll event for header
+  window.addEventListener('scroll', function() {
+    const header = document.getElementById('mainHeader');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+}
+
+function initAutoSlide() {
+  const autoSlideContainer = document.querySelector('.hero-slide .carousel-container');
+  if (autoSlideContainer) {
+    // Double the content for seamless looping
+    autoSlideContainer.innerHTML += autoSlideContainer.innerHTML;
+    
+    // Pause on hover
+    autoSlideContainer.addEventListener('mouseenter', () => {
+      autoSlideContainer.style.animationPlayState = 'paused';
+    });
+    
+    autoSlideContainer.addEventListener('mouseleave', () => {
+      autoSlideContainer.style.animationPlayState = 'running';
+    });
+    
+    // Adjust animation duration based on item count
+    const itemCount = autoSlideContainer.children.length / 2;
+    const duration = itemCount * 3; // 3 seconds per item
+    autoSlideContainer.style.animationDuration = `${duration}s`;
+  }
+}
+
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      // Show the selected page
+      document.getElementById(`${pageId}-page`).classList.add('active');
+      
+      // Load content if needed
+      if (pageId === 'films') {
+        loadMovies();
+      } else if (pageId === 'series') {
+        loadSeries();
+      }
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    function loadMovies() {
+      // Clear previous content
+      document.getElementById('romance-movies').innerHTML = '';
+      document.getElementById('horror-movies').innerHTML = '';
+      document.getElementById('action-movies').innerHTML = '';
+      
+      // Load romance movies
+      const romanceContainer = document.getElementById('romance-movies');
+      moviesData.romance.forEach(movie => {
+        romanceContainer.appendChild(createMovieElement(movie));
+      });
+      
+      // Load horror movies
+      const horrorContainer = document.getElementById('horror-movies');
+      moviesData.horror.forEach(movie => {
+        horrorContainer.appendChild(createMovieElement(movie));
+      });
+      
+      // Load action movies
+      const actionContainer = document.getElementById('action-movies');
+      moviesData.action.forEach(movie => {
+        actionContainer.appendChild(createMovieElement(movie));
+      });
+    }
+
+    function loadSeries() {
+      // Clear previous content
+      document.getElementById('drama-series').innerHTML = '';
+      document.getElementById('scifi-series').innerHTML = '';
+      document.getElementById('comedy-series').innerHTML = '';
+      
+      // Load drama series
+      const dramaContainer = document.getElementById('drama-series');
+      seriesData.drama.forEach(serie => {
+        dramaContainer.appendChild(createSerieElement(serie));
+      });
+      
+      // Load scifi series
+      const scifiContainer = document.getElementById('scifi-series');
+      seriesData.scifi.forEach(serie => {
+        scifiContainer.appendChild(createSerieElement(serie));
+      });
+      
+      // Load comedy series
+      const comedyContainer = document.getElementById('comedy-series');
+      seriesData.comedy.forEach(serie => {
+        comedyContainer.appendChild(createSerieElement(serie));
+      });
+    }
+
+    function createMovieElement(movie) {
+      const movieElement = document.createElement('div');
+      movieElement.className = 'movie';
+      
+      const img = document.createElement('img');
+      img.src = movie.image;
+      img.alt = movie.title;
+      
+      movieElement.appendChild(img);
+      return movieElement;
+    }
+
+    function createSerieElement(serie) {
+      const serieElement = document.createElement('div');
+      serieElement.className = 'serie';
+      
+      const img = document.createElement('img');
+      img.src = serie.image;
+      img.alt = serie.title;
+      
+      serieElement.appendChild(img);
+      return serieElement;
+    }
+
+    // Preload the welcome background image and initialize content
+    window.onload = function() {
+      const img = new Image();
+      img.src = 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80';
+      
+      // Initialize auto-slide on load
+      initAutoSlide();
+      
+      // Load initial content
+      loadMovies();
+      loadSeries();
+    };
+</script>
+</body>
+</html>
